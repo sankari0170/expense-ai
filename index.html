@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense AI</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="sidebar">
+        <h2>💸 Expense AI</h2>
+        <button onclick="showTab('dashboard', this)" id="dashBtn" class="active-tab">Dashboard</button>
+        <button onclick="showTab('analytics', this)">Analytics</button>
+    </div>
+
+    <div class="main">
+
+        <div id="dashboard">
+
+            <div class="top">
+                <div class="card wide">
+                    <h3>Monthly Budget</h3>
+                    <input type="number" id="budget">
+                    <button onclick="setBudget()">Set</button>
+                    <button onclick="deleteBudget()" class="delete-btn">Delete</button>
+                    <h2 id="budgetDisplay">₹0</h2>
+                </div>
+
+                <div class="card highlight wide">
+                    <h3>Current Month Spend</h3>
+                    <h1 id="total">₹0</h1>
+                    <p id="alert"></p>
+                </div>
+            </div>
+
+            <div class="card add-box">
+                <h3>Add Expense</h3>
+                <input type="number" id="amount">
+                <input type="text" id="desc">
+                <input type="date" id="date">
+                <button onclick="addExpense()">Add</button>
+            </div>
+
+            <div class="grid spaced">
+                <div class="card">
+                    <h3>Expense List</h3>
+                    <ul id="list"></ul>
+                </div>
+
+                <div class="card">
+                    <h3>Monthly Comparison</h3>
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="analytics" style="display:none;">
+            <div class="grid">
+                <div class="card">
+                    <h3>Category Analysis</h3>
+                    <canvas id="pieChart"></canvas>
+                </div>
+
+                <div class="card">
+                    <h3>AI Suggestion</h3>
+                    <p id="aiSuggestion"></p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
